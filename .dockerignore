@@ -1,0 +1,12 @@
+.git
+.gitignore
+.env
+.env.*
+*.original
+*.log
+01 READ ME FIRST !!!!.txt
+database/ecomm.sql
+cloudflare-worker
+README.md
+Thumbs.db
+.DS_Store

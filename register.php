@@ -58,13 +58,14 @@
 					$stmt->execute(['email'=>$email, 'password'=>$password, 'firstname'=>$firstname, 'lastname'=>$lastname, 'code'=>$code, 'now'=>$now]);
 					$userid = $conn->lastInsertId();
 
+					$activationUrl = getAppBaseUrl() . "/activate.php?code=" . urlencode($code) . "&user=" . urlencode($userid);
 					$message = "
 						<h2>Thank you for Registering.</h2>
 						<p>Your Account:</p>
 						<p>Email: ".$email."</p>
 						<p>Password: ".$_POST['password']."</p>
 						<p>Please click the link below to activate your account.</p>
-						<a href='http://localhost/ecommerce/activate.php?code=".$code."&user=".$userid."'>Activate Account</a>
+						<a href='".$activationUrl."'>Activate Account</a>
 					";
 
 					//Load phpmailer

@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: ecommerce-site-php
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health.php
+    envVars:
+      - key: CLOUDFLARE_ACCOUNT_ID
+        sync: false
+      - key: CLOUDFLARE_API_TOKEN
+        sync: false
+      - key: D1_DATABASE_ID
+        sync: false
+      - key: D1_API_URL
+        sync: false
+      - key: D1_API_SECRET
+        sync: false
+      - key: BASE_URL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false

@@ -1,0 +1,6 @@
+# Protect sensitive and internal files from direct web access
+<FilesMatch "^\.env|^\.git|\.(sql|original|md|yaml|yml|sh|log)$">
+    Require all denied
+</FilesMatch>
+
+RedirectMatch 403 ^/(database|cloudflare-worker)/.*$

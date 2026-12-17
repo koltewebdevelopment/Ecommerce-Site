@@ -1,6 +1,7 @@
 <?php include 'includes/session.php'; ?>
 <?php
   $where = '';
+  $catid = 0;
   if(isset($_GET['category'])){
     $catid = $_GET['category'];
     $where = 'WHERE category_id ='.$catid;

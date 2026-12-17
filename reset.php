@@ -21,12 +21,13 @@
 				$stmt = $conn->prepare("UPDATE users SET reset_code=:code WHERE id=:id");
 				$stmt->execute(['code'=>$code, 'id'=>$row['id']]);
 				
+				$resetUrl = getAppBaseUrl() . "/password_reset.php?code=" . urlencode($code) . "&user=" . urlencode($row['id']);
 				$message = "
 					<h2>Password Reset</h2>
 					<p>Your Account:</p>
 					<p>Email: ".$email."</p>
 					<p>Please click the link below to reset your password.</p>
-					<a href='http://localhost/ecommerce/password_reset.php?code=".$code."&user=".$row['id']."'>Reset Password</a>
+					<a href='".$resetUrl."'>Reset Password</a>
 				";
 
 				//Load phpmailer
